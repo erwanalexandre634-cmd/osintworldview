@@ -1,0 +1,79 @@
+[
+  {
+    "id": "nyc-dot-times-sq",
+    "name": "NYC DOT — Times Square",
+    "lat": 40.758,
+    "lon": -73.9855,
+    "url": "https://webcams.nyctmc.org/api/cameras/a8f2d065-c266-4378-ac65-38ab13f7b645/image",
+    "source": "NYC DOT (nyctmc.org)",
+    "licenseUrl": "https://www.nyc.gov/html/dot/html/about/datafeeds.shtml",
+    "publicVerified": true,
+    "refreshInterval": 10
+  },
+  {
+    "id": "nyc-dot-fdr-drive",
+    "name": "NYC DOT — FDR Drive @ E 34th St",
+    "lat": 40.7448,
+    "lon": -73.9724,
+    "url": "https://webcams.nyctmc.org/api/cameras/eafc65f5-6ff9-4203-905f-3995b9fbc9eb/image",
+    "source": "NYC DOT (nyctmc.org)",
+    "licenseUrl": "https://www.nyc.gov/html/dot/html/about/datafeeds.shtml",
+    "publicVerified": true,
+    "refreshInterval": 10
+  },
+  {
+    "id": "caltrans-bay-bridge",
+    "name": "Caltrans — I-80 Bay Bridge SAS Tower East",
+    "lat": 37.7983,
+    "lon": -122.3778,
+    "url": "https://cwwp2.dot.ca.gov/data/d4/cctv/image/tvd32i80baybridgesastowereast/tvd32i80baybridgesastowereast.jpg",
+    "source": "Caltrans (cwwp2.dot.ca.gov)",
+    "licenseUrl": "https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm",
+    "publicVerified": true,
+    "refreshInterval": 30
+  },
+  {
+    "id": "caltrans-i5-la",
+    "name": "Caltrans — I-5 at I-10 Interchange (LA)",
+    "lat": 34.0445,
+    "lon": -118.2185,
+    "url": "https://cwwp2.dot.ca.gov/data/d7/cctv/image/tv035i5ati10interchange/tv035i5ati10interchange.jpg",
+    "source": "Caltrans (cwwp2.dot.ca.gov)",
+    "licenseUrl": "https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm",
+    "publicVerified": true,
+    "refreshInterval": 30
+  },
+  {
+    "id": "caltrans-i80-sacramento",
+    "name": "Caltrans — I-80 at West El Camino (Sacramento)",
+    "lat": 38.6095,
+    "lon": -121.3697,
+    "url": "https://cwwp2.dot.ca.gov/data/d3/cctv/image/tv520i80atwestelcamino/tv520i80atwestelcamino.jpg",
+    "source": "Caltrans (cwwp2.dot.ca.gov)",
+    "licenseUrl": "https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm",
+    "publicVerified": true,
+    "refreshInterval": 30
+  },
+  {
+    "id": "vancouver-cambie-broadway",
+    "name": "Vancouver — Cambie St & Broadway",
+    "lat": 49.2634,
+    "lon": -123.1149,
+    "url": "https://trafficcams.vancouver.ca/cameraimages/Cambie_Broadway.jpg",
+    "source": "City of Vancouver Open Data",
+    "licenseUrl": "https://opendata.vancouver.ca/explore/dataset/web-cam-url-links/",
+    "publicVerified": true,
+    "refreshInterval": 60
+  },
+  {
+    "id": "vancouver-granville-robson",
+    "name": "Vancouver — Granville St & Robson St",
+    "lat": 49.2812,
+    "lon": -123.1205,
+    "url": "https://trafficcams.vancouver.ca/cameraimages/Granville_Robson.jpg",
+    "source": "City of Vancouver Open Data",
+    "licenseUrl": "https://opendata.vancouver.ca/explore/dataset/web-cam-url-links/",
+    "publicVerified": true,
+    "refreshInterval": 60
+  }
+]

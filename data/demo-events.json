@@ -1,0 +1,222 @@
+[
+  {
+    "title": "Ceasefire negotiations resume in Geneva",
+    "description": "UN-mediated ceasefire talks between warring factions in Sudan resume at the Palais des Nations. Both sides have agreed to a 72-hour humanitarian corridor.",
+    "source": "Reuters",
+    "url": "https://www.reuters.com/world/africa/sudan-ceasefire-talks-2026",
+    "lat": 46.2264,
+    "lon": 6.1395,
+    "country": "Switzerland",
+    "keywords": ["conflict", "diplomacy", "Sudan", "ceasefire", "UN"],
+    "timestamp": "2026-02-26T14:30:00Z"
+  },
+  {
+    "title": "6.4 magnitude earthquake strikes central Turkey",
+    "description": "A strong earthquake centered near Malatya has caused widespread damage. Emergency services are responding, with early reports of collapsed structures in rural areas.",
+    "source": "USGS",
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000abcd",
+    "lat": 38.3552,
+    "lon": 38.3095,
+    "country": "Turkey",
+    "keywords": ["earthquake", "natural disaster", "Turkey", "emergency"],
+    "timestamp": "2026-02-26T03:12:00Z"
+  },
+  {
+    "title": "Major flooding in southern Bangladesh after cyclone",
+    "description": "Cyclone Anika has made landfall near Chittagong, causing severe flooding in low-lying areas. Over 500,000 people displaced according to BDRCS.",
+    "source": "BBC News",
+    "url": "https://www.bbc.com/news/world-asia-2026-bangladesh-flooding",
+    "lat": 22.3569,
+    "lon": 91.7832,
+    "country": "Bangladesh",
+    "keywords": ["cyclone", "flooding", "natural disaster", "Bangladesh", "humanitarian"],
+    "timestamp": "2026-02-25T18:45:00Z"
+  },
+  {
+    "title": "EU approves new AI regulation framework",
+    "description": "The European Parliament has passed sweeping new regulations on artificial intelligence use in surveillance and critical infrastructure, effective 2027.",
+    "source": "Politico Europe",
+    "url": "https://www.politico.eu/article/eu-ai-regulation-2026",
+    "lat": 50.8503,
+    "lon": 4.3517,
+    "country": "Belgium",
+    "keywords": ["AI", "regulation", "EU", "technology", "policy"],
+    "timestamp": "2026-02-25T11:00:00Z"
+  },
+  {
+    "title": "Wildfire threatens communities near Valparaíso, Chile",
+    "description": "Fast-moving wildfire driven by strong winds has forced evacuation of three neighborhoods. Chilean CONAF has deployed aerial firefighting resources.",
+    "source": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/2/chile-wildfire-valparaiso",
+    "lat": -33.0472,
+    "lon": -71.6127,
+    "country": "Chile",
+    "keywords": ["wildfire", "evacuation", "Chile", "natural disaster"],
+    "timestamp": "2026-02-24T22:15:00Z"
+  },
+  {
+    "title": "North Korea conducts ballistic missile test over Sea of Japan",
+    "description": "South Korean Joint Chiefs report DPRK launched two short-range ballistic missiles from Wonsan area. Missiles flew approximately 350 km before landing in the East Sea.",
+    "source": "Yonhap News",
+    "url": "https://en.yna.co.kr/view/2026022600000",
+    "lat": 39.1536,
+    "lon": 127.4438,
+    "country": "North Korea",
+    "keywords": ["missile", "DPRK", "military", "security", "provocation"],
+    "timestamp": "2026-02-26T06:22:00Z"
+  },
+  {
+    "title": "Avian influenza H5N8 outbreak reported in southern France",
+    "description": "French agriculture ministry confirms H5N8 avian flu in poultry farms in Landes department. 200,000 birds to be culled in containment zone.",
+    "source": "WHO",
+    "url": "https://www.who.int/emergencies/disease-outbreak-news/2026-avian-flu-france",
+    "lat": 43.8927,
+    "lon": -0.5017,
+    "country": "France",
+    "keywords": ["avian flu", "H5N8", "health", "outbreak", "France"],
+    "timestamp": "2026-02-24T09:30:00Z"
+  },
+  {
+    "title": "Protests erupt in Nairobi over proposed tax reforms",
+    "description": "Tens of thousands march through Nairobi CBD protesting new tax measures in the 2026 Finance Bill. Police deploy tear gas near Parliament buildings.",
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/world/2026/feb/nairobi-tax-protests",
+    "lat": -1.2921,
+    "lon": 36.8219,
+    "country": "Kenya",
+    "keywords": ["protests", "taxation", "Kenya", "political unrest"],
+    "timestamp": "2026-02-25T14:00:00Z"
+  },
+  {
+    "title": "Record-breaking heatwave across southeastern Australia",
+    "description": "Melbourne records 47.1°C, breaking the all-time February record. Power outages affect 120,000 homes as grid struggles with cooling demand.",
+    "source": "ABC News Australia",
+    "url": "https://www.abc.net.au/news/2026-02-26/australia-heatwave-record",
+    "lat": -37.8136,
+    "lon": 144.9631,
+    "country": "Australia",
+    "keywords": ["heatwave", "climate", "Australia", "extreme weather", "infrastructure"],
+    "timestamp": "2026-02-26T08:00:00Z"
+  },
+  {
+    "title": "Oil tanker collision in Strait of Hormuz",
+    "description": "Two tankers collided near the Strait of Hormuz, causing a minor oil spill. Iranian and Omani coast guards are responding. No casualties reported.",
+    "source": "Maritime Executive",
+    "url": "https://www.maritime-executive.com/article/hormuz-tanker-collision-2026",
+    "lat": 26.5667,
+    "lon": 56.2500,
+    "country": "Iran",
+    "keywords": ["maritime", "oil spill", "collision", "Strait of Hormuz", "shipping"],
+    "timestamp": "2026-02-25T20:45:00Z"
+  },
+  {
+    "title": "Wagner Group reportedly expands operations in Mali",
+    "description": "Satellite imagery and local reports suggest increased Russian-linked private military contractor presence near Kidal. MINUSMA expresses concern.",
+    "source": "France 24",
+    "url": "https://www.france24.com/en/africa/2026-wagner-mali-expansion",
+    "lat": 18.4411,
+    "lon": 1.4078,
+    "country": "Mali",
+    "keywords": ["Wagner", "Russia", "Mali", "PMC", "security", "Africa"],
+    "timestamp": "2026-02-23T16:20:00Z"
+  },
+  {
+    "title": "Taiwan reports record PLA air incursion",
+    "description": "Taiwan's Ministry of National Defense tracked 52 PLA aircraft entering the ADIZ in a 24-hour period, the highest single-day count recorded. Multiple J-16 and H-6 bombers detected.",
+    "source": "Reuters",
+    "url": "https://www.reuters.com/world/asia/taiwan-pla-adiz-record-2026",
+    "lat": 23.6978,
+    "lon": 120.9605,
+    "country": "Taiwan",
+    "keywords": ["Taiwan", "China", "PLA", "military", "ADIZ", "security"],
+    "timestamp": "2026-02-26T10:15:00Z"
+  },
+  {
+    "title": "Volcanic eruption at Mount Ruang, Indonesia",
+    "description": "Mount Ruang in North Sulawesi erupted violently, sending an ash column 15 km high. Nearby islands evacuated. Aviation alert raised to red.",
+    "source": "BMKG Indonesia",
+    "url": "https://www.bmkg.go.id/press-release/mount-ruang-eruption-2026",
+    "lat": 2.3000,
+    "lon": 125.3667,
+    "country": "Indonesia",
+    "keywords": ["volcano", "eruption", "Indonesia", "natural disaster", "aviation"],
+    "timestamp": "2026-02-24T01:30:00Z"
+  },
+  {
+    "title": "Massive data breach at European banking consortium",
+    "description": "Personal and financial data of an estimated 9 million customers compromised in a cyberattack on EuroBanc Systems. Europol investigating potential state-actor involvement.",
+    "source": "Der Spiegel",
+    "url": "https://www.spiegel.de/international/europe/eurobanc-data-breach-2026",
+    "lat": 50.1109,
+    "lon": 8.6821,
+    "country": "Germany",
+    "keywords": ["cyber", "data breach", "banking", "security", "Europe"],
+    "timestamp": "2026-02-25T07:00:00Z"
+  },
+  {
+    "title": "Humanitarian corridor opens in eastern DRC",
+    "description": "UN and M23 rebel forces agree to temporary humanitarian corridor allowing aid deliveries to 300,000 displaced civilians near Goma.",
+    "source": "OCHA",
+    "url": "https://www.unocha.org/story/drc-humanitarian-corridor-2026",
+    "lat": -1.6585,
+    "lon": 29.2200,
+    "country": "DR Congo",
+    "keywords": ["humanitarian", "DRC", "conflict", "M23", "aid", "refugees"],
+    "timestamp": "2026-02-23T12:00:00Z"
+  },
+  {
+    "title": "Japan launches new reconnaissance satellite",
+    "description": "JAXA successfully launches IGS Optical-8 reconnaissance satellite from Tanegashima Space Center aboard H3 rocket. Enhanced imaging capability for disaster monitoring.",
+    "source": "NHK World",
+    "url": "https://www3.nhk.or.jp/nhkworld/en/news/2026-jaxa-igs-launch",
+    "lat": 30.4000,
+    "lon": 131.0000,
+    "country": "Japan",
+    "keywords": ["satellite", "space", "Japan", "JAXA", "reconnaissance"],
+    "timestamp": "2026-02-24T05:45:00Z"
+  },
+  {
+    "title": "Arctic sea ice extent hits new February low",
+    "description": "NSIDC reports Arctic sea ice extent at 13.2 million km², the lowest February measurement since satellite records began in 1979. Barents Sea nearly ice-free.",
+    "source": "NSIDC",
+    "url": "https://nsidc.org/arcticseaicenews/2026/02",
+    "lat": 82.0000,
+    "lon": 30.0000,
+    "country": "Arctic",
+    "keywords": ["climate", "Arctic", "sea ice", "environment", "record"],
+    "timestamp": "2026-02-26T12:00:00Z"
+  },
+  {
+    "title": "Pipeline explosion in southeastern Nigeria",
+    "description": "Explosion on the Trans-Niger Pipeline near Port Harcourt kills at least 12 people. Cause under investigation; suspected illegal bunkering activity.",
+    "source": "AFP",
+    "url": "https://www.afp.com/en/news/nigeria-pipeline-explosion-2026",
+    "lat": 4.8156,
+    "lon": 7.0498,
+    "country": "Nigeria",
+    "keywords": ["explosion", "pipeline", "Nigeria", "energy", "casualties"],
+    "timestamp": "2026-02-24T15:30:00Z"
+  },
+  {
+    "title": "India successfully tests hypersonic missile system",
+    "description": "DRDO confirms successful test of Long Range Hypersonic Missile from APJ Abdul Kalam Island. Missile reportedly achieved Mach 6 over a 1,500 km range.",
+    "source": "NDTV",
+    "url": "https://www.ndtv.com/india-news/drdo-hypersonic-missile-test-2026",
+    "lat": 20.7577,
+    "lon": 87.0906,
+    "country": "India",
+    "keywords": ["hypersonic", "missile", "India", "DRDO", "military", "defense"],
+    "timestamp": "2026-02-25T04:15:00Z"
+  },
+  {
+    "title": "Drought emergency declared in Horn of Africa",
+    "description": "WFP declares Level 3 emergency as fifth consecutive failed rainy season leaves 23 million people food insecure across Ethiopia, Somalia, and Kenya.",
+    "source": "WFP",
+    "url": "https://www.wfp.org/emergencies/horn-of-africa-drought-2026",
+    "lat": 5.1521,
+    "lon": 46.1996,
+    "country": "Somalia",
+    "keywords": ["drought", "famine", "humanitarian", "Horn of Africa", "climate", "food security"],
+    "timestamp": "2026-02-22T10:00:00Z"
+  }
+]

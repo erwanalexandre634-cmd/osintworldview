@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/osm-cache/
+.DS_Store
+.vscode/
+.idea/
+*.log
+packages/client/public/cesium/

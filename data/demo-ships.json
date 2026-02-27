@@ -1,0 +1,302 @@
+[
+  {
+    "mmsi": 563076800,
+    "name": "EVER GIVEN",
+    "lat": 1.2645,
+    "lon": 103.8521,
+    "heading": 315,
+    "speed": 12.4,
+    "ship_type": "Container Ship",
+    "flag_country": "Singapore"
+  },
+  {
+    "mmsi": 477328100,
+    "name": "COSCO SHIPPING ALPS",
+    "lat": 1.3012,
+    "lon": 103.7834,
+    "heading": 290,
+    "speed": 14.1,
+    "ship_type": "Container Ship",
+    "flag_country": "Hong Kong"
+  },
+  {
+    "mmsi": 636019390,
+    "name": "MSC IRINA",
+    "lat": 1.1875,
+    "lon": 103.9214,
+    "heading": 135,
+    "speed": 11.8,
+    "ship_type": "Container Ship",
+    "flag_country": "Liberia"
+  },
+  {
+    "mmsi": 372417000,
+    "name": "MAERSK EDINBURGH",
+    "lat": 2.4123,
+    "lon": 101.9567,
+    "heading": 310,
+    "speed": 13.5,
+    "ship_type": "Container Ship",
+    "flag_country": "Panama"
+  },
+  {
+    "mmsi": 538007421,
+    "name": "ONE CONTINUITY",
+    "lat": 1.5234,
+    "lon": 104.1890,
+    "heading": 285,
+    "speed": 15.2,
+    "ship_type": "Container Ship",
+    "flag_country": "Marshall Islands"
+  },
+  {
+    "mmsi": 256734000,
+    "name": "CMA CGM MARCO POLO",
+    "lat": 1.0456,
+    "lon": 103.6721,
+    "heading": 140,
+    "speed": 10.9,
+    "ship_type": "Container Ship",
+    "flag_country": "Malta"
+  },
+  {
+    "mmsi": 229108000,
+    "name": "OLYMPIC LION",
+    "lat": 26.3214,
+    "lon": 51.8934,
+    "heading": 175,
+    "speed": 9.3,
+    "ship_type": "Crude Oil Tanker",
+    "flag_country": "Malta"
+  },
+  {
+    "mmsi": 636092152,
+    "name": "FRONT ALTA",
+    "lat": 26.1456,
+    "lon": 52.4512,
+    "heading": 210,
+    "speed": 11.7,
+    "ship_type": "Crude Oil Tanker",
+    "flag_country": "Liberia"
+  },
+  {
+    "mmsi": 538005925,
+    "name": "SUEZMAX SPIRIT",
+    "lat": 25.8923,
+    "lon": 53.2145,
+    "heading": 155,
+    "speed": 8.6,
+    "ship_type": "Crude Oil Tanker",
+    "flag_country": "Marshall Islands"
+  },
+  {
+    "mmsi": 477995200,
+    "name": "PACIFIC VOYAGER",
+    "lat": 26.7812,
+    "lon": 50.9834,
+    "heading": 340,
+    "speed": 12.8,
+    "ship_type": "LNG Tanker",
+    "flag_country": "Hong Kong"
+  },
+  {
+    "mmsi": 372856000,
+    "name": "AL DAFNA",
+    "lat": 25.4567,
+    "lon": 54.1234,
+    "heading": 195,
+    "speed": 7.4,
+    "ship_type": "LNG Tanker",
+    "flag_country": "Panama"
+  },
+  {
+    "mmsi": 636017505,
+    "name": "BW RHINE",
+    "lat": 27.0123,
+    "lon": 50.5678,
+    "heading": 165,
+    "speed": 10.1,
+    "ship_type": "Product Tanker",
+    "flag_country": "Liberia"
+  },
+  {
+    "mmsi": 235098421,
+    "name": "ATLANTIC STAR",
+    "lat": 50.9234,
+    "lon": 1.2345,
+    "heading": 70,
+    "speed": 11.5,
+    "ship_type": "Bulk Carrier",
+    "flag_country": "United Kingdom"
+  },
+  {
+    "mmsi": 538009012,
+    "name": "CAPE LEONIDAS",
+    "lat": 51.0567,
+    "lon": 1.5678,
+    "heading": 245,
+    "speed": 10.3,
+    "ship_type": "Bulk Carrier",
+    "flag_country": "Marshall Islands"
+  },
+  {
+    "mmsi": 477112300,
+    "name": "STAR LIBRA",
+    "lat": 50.7890,
+    "lon": 0.8912,
+    "heading": 55,
+    "speed": 9.8,
+    "ship_type": "Bulk Carrier",
+    "flag_country": "Hong Kong"
+  },
+  {
+    "mmsi": 636021234,
+    "name": "NAVIOS AURORA",
+    "lat": 51.1234,
+    "lon": 1.7890,
+    "heading": 230,
+    "speed": 12.1,
+    "ship_type": "Bulk Carrier",
+    "flag_country": "Liberia"
+  },
+  {
+    "mmsi": 563098700,
+    "name": "NORD JUPITER",
+    "lat": 50.6789,
+    "lon": 0.5432,
+    "heading": 65,
+    "speed": 8.9,
+    "ship_type": "Bulk Carrier",
+    "flag_country": "Singapore"
+  },
+  {
+    "mmsi": 211234567,
+    "name": "HAMBURG EXPRESS",
+    "lat": 53.5478,
+    "lon": 9.9689,
+    "heading": 290,
+    "speed": 3.2,
+    "ship_type": "Container Ship",
+    "flag_country": "Germany"
+  },
+  {
+    "mmsi": 244123456,
+    "name": "ROTTERDAM BRIDGE",
+    "lat": 51.9012,
+    "lon": 4.4814,
+    "heading": 180,
+    "speed": 5.1,
+    "ship_type": "General Cargo",
+    "flag_country": "Netherlands"
+  },
+  {
+    "mmsi": 219876543,
+    "name": "MAERSK CONNECTOR",
+    "lat": 57.1456,
+    "lon": 2.3412,
+    "heading": 350,
+    "speed": 7.8,
+    "ship_type": "Cable Layer",
+    "flag_country": "Denmark"
+  },
+  {
+    "mmsi": 353412000,
+    "name": "DISCOVERY SPIRIT",
+    "lat": 29.7234,
+    "lon": -89.4321,
+    "heading": 95,
+    "speed": 6.5,
+    "ship_type": "Crude Oil Tanker",
+    "flag_country": "Panama"
+  },
+  {
+    "mmsi": 311045600,
+    "name": "HARMONY OF THE SEAS",
+    "lat": 18.4567,
+    "lon": -66.1234,
+    "heading": 175,
+    "speed": 18.4,
+    "ship_type": "Passenger Ship",
+    "flag_country": "Bahamas"
+  },
+  {
+    "mmsi": 249123400,
+    "name": "MSC GRANDIOSA",
+    "lat": 43.3012,
+    "lon": 5.3678,
+    "heading": 220,
+    "speed": 16.7,
+    "ship_type": "Passenger Ship",
+    "flag_country": "Malta"
+  },
+  {
+    "mmsi": 431009876,
+    "name": "NIPPON MARU",
+    "lat": 34.6512,
+    "lon": 135.4312,
+    "heading": 260,
+    "speed": 4.3,
+    "ship_type": "Vehicle Carrier",
+    "flag_country": "Japan"
+  },
+  {
+    "mmsi": 440123456,
+    "name": "HYUNDAI COURAGE",
+    "lat": 35.1045,
+    "lon": 129.0312,
+    "heading": 190,
+    "speed": 13.9,
+    "ship_type": "Container Ship",
+    "flag_country": "South Korea"
+  },
+  {
+    "mmsi": 412345678,
+    "name": "TIAN FU",
+    "lat": 31.3567,
+    "lon": 121.5789,
+    "heading": 110,
+    "speed": 2.1,
+    "ship_type": "Bulk Carrier",
+    "flag_country": "China"
+  },
+  {
+    "mmsi": 566789012,
+    "name": "OCEAN GRACE",
+    "lat": -33.8567,
+    "lon": 151.2345,
+    "heading": 15,
+    "speed": 11.2,
+    "ship_type": "Container Ship",
+    "flag_country": "Singapore"
+  },
+  {
+    "mmsi": 636098765,
+    "name": "STENA NAVIGATOR",
+    "lat": 12.0734,
+    "lon": 43.1234,
+    "heading": 200,
+    "speed": 14.6,
+    "ship_type": "Crude Oil Tanker",
+    "flag_country": "Liberia"
+  },
+  {
+    "mmsi": 256345678,
+    "name": "EUROFERRY CORFU",
+    "lat": 39.6234,
+    "lon": 19.9123,
+    "heading": 5,
+    "speed": 17.2,
+    "ship_type": "RoRo/Passenger",
+    "flag_country": "Malta"
+  },
+  {
+    "mmsi": 710123456,
+    "name": "VALE BRASIL",
+    "lat": -23.9512,
+    "lon": -46.3234,
+    "heading": 155,
+    "speed": 3.7,
+    "ship_type": "Bulk Carrier",
+    "flag_country": "Brazil"
+  }
+]

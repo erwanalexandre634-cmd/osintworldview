@@ -1,0 +1,32 @@
+[
+  {
+    "symbol": "BTC",
+    "price": 94215.42,
+    "change24h": -1.83,
+    "timestamp": "2026-02-27T08:00:00Z"
+  },
+  {
+    "symbol": "ETH",
+    "price": 3487.18,
+    "change24h": 2.47,
+    "timestamp": "2026-02-27T08:00:00Z"
+  },
+  {
+    "symbol": "SOL",
+    "price": 187.34,
+    "change24h": 5.12,
+    "timestamp": "2026-02-27T08:00:00Z"
+  },
+  {
+    "symbol": "SPY",
+    "price": 612.78,
+    "change24h": -0.34,
+    "timestamp": "2026-02-27T08:00:00Z"
+  },
+  {
+    "symbol": "GOLD",
+    "price": 2934.50,
+    "change24h": 0.72,
+    "timestamp": "2026-02-27T08:00:00Z"
+  }
+]
