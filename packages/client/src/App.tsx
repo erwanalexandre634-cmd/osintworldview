@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { TopBar } from './components/TopBar/TopBar';
 import { Globe } from './components/Globe/Globe';
+import { GlobeErrorBoundary } from './components/Globe/GlobeErrorBoundary';
 import { LeftPanel } from './components/LeftPanel/LeftPanel';
 import { RightPanel } from './components/RightPanel/RightPanel';
 import { BottomBar } from './components/BottomBar/BottomBar';
@@ -42,7 +43,9 @@ export default function App() {
       <TopBar />
       <div className="flex flex-1 overflow-hidden">
         <LeftPanel />
-        <Globe />
+        <GlobeErrorBoundary>
+          <Globe />
+        </GlobeErrorBoundary>
         <RightPanel />
       </div>
       <BottomBar />

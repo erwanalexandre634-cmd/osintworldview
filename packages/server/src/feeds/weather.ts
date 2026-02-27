@@ -60,7 +60,10 @@ export class WeatherFeed extends BaseFeed {
 
     try {
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${roundedLat}&longitude=${roundedLon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,precipitation,cloud_cover`;
-      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(10000),
+        headers: { 'User-Agent': 'GtaminsOSINT/1.0 (weather-feed)' },
+      });
       this.hourlyCallCount++;
 
       if (!res.ok) throw new Error(`Open-Meteo returned ${res.status}`);

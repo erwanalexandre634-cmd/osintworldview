@@ -47,25 +47,39 @@ function geocodeCountry(name: string): { code: string; lat: number; lon: number 
 }
 
 export class EventsFeed extends BaseFeed {
+  private failureCount: number = 0;
+  private useDemoMode: boolean = false;
+  private warnedOnce: boolean = false;
+
   constructor() {
     super('events', 'Events (GDELT/ReliefWeb)', 300000); // 5 min
     loadCentroids();
   }
 
   async fetch(): Promise<void> {
-    if (config.demoMode) {
+    if (config.demoMode || this.useDemoMode) {
       await this.fetchDemo();
       return;
     }
 
     try {
       await this.fetchGDELT();
+      this.failureCount = 0;
+      this.warnedOnce = false;
     } catch (err) {
-      console.warn('[Events] GDELT failed, trying ReliefWeb:', err);
+      this.failureCount++;
+      if (!this.warnedOnce) {
+        console.warn('[Events] GDELT failed, trying ReliefWeb:', (err as Error).message);
+        this.warnedOnce = true;
+      }
       try {
         await this.fetchReliefWeb();
+        this.failureCount = 0;
       } catch (err2) {
-        console.warn('[Events] ReliefWeb failed, using demo:', err2);
+        if (this.failureCount >= 3) {
+          console.warn('[Events] Multiple failures, switching to demo mode');
+          this.useDemoMode = true;
+        }
         await this.fetchDemo();
       }
     }
@@ -73,7 +87,17 @@ export class EventsFeed extends BaseFeed {
 
   private async fetchGDELT(): Promise<void> {
     const url = 'https://api.gdeltproject.org/api/v2/doc/doc?query=conflict%20OR%20war%20OR%20crisis&mode=artlist&maxrecords=50&format=json';
-    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(10000),
+      headers: { 'User-Agent': 'GtaminsOSINT/1.0 (events-feed)' },
+    });
+    if (res.status === 429 || res.status >= 400) {
+      console.warn(`[Events] GDELT returned ${res.status}, switching to demo mode`);
+      this.useDemoMode = true;
+      this.updateStatus('demo');
+      await this.fetchDemo();
+      return;
+    }
     if (!res.ok) throw new Error(`GDELT returned ${res.status}`);
 
     const data = await res.json() as any;
@@ -119,7 +143,14 @@ export class EventsFeed extends BaseFeed {
 
   private async fetchReliefWeb(): Promise<void> {
     const url = 'https://api.reliefweb.int/v1/reports?appname=gtamins-osint&limit=20&fields[include][]=title&fields[include][]=date.original&fields[include][]=country.name&fields[include][]=primary_country.location';
-    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(10000),
+      headers: { 'User-Agent': 'GtaminsOSINT/1.0 (events-feed)' },
+    });
+    if (res.status === 429) {
+      console.warn('[Events] ReliefWeb rate limited');
+      throw new Error('ReliefWeb rate limited');
+    }
     if (!res.ok) throw new Error(`ReliefWeb returned ${res.status}`);
 
     const data = await res.json() as any;

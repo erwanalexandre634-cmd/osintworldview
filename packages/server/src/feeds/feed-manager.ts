@@ -1,10 +1,12 @@
 import { SatelliteFeed } from './satellites.js';
 import { AircraftFeed } from './aircraft.js';
 import { ShipFeed } from './ships.js';
-import { WeatherFeed } from './weather.js';
+import { WeatherFeed, setWeatherInstance } from './weather.js';
 import { MarketsFeed } from './markets.js';
 import { EventsFeed } from './events.js';
-import { CameraFeed } from './cameras.js';
+import { CameraFeed, setCameraInstance } from './cameras.js';
+import { setWeatherFeedRef } from '../routes/weather.js';
+import { setCameraFeedRef } from '../routes/cameras.js';
 import type { BaseFeed } from './base-feed.js';
 
 const feeds: BaseFeed[] = [];
@@ -17,6 +19,12 @@ export function startAllFeeds(): void {
   const marketsFeed = new MarketsFeed();
   const eventsFeed = new EventsFeed();
   const cameraFeed = new CameraFeed();
+
+  // Wire up singleton references for route access
+  setWeatherInstance(weatherFeed);
+  setWeatherFeedRef(weatherFeed);
+  setCameraInstance(cameraFeed);
+  setCameraFeedRef(cameraFeed);
 
   feeds.push(satelliteFeed, aircraftFeed, shipFeed, weatherFeed, marketsFeed, eventsFeed, cameraFeed);
 

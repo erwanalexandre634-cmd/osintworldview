@@ -2,10 +2,13 @@ import { useEffect, useRef } from 'react';
 import { useStore } from '../store';
 import type { WSMessage, Asset, Alert, WorldEvent, MarketInstrument, FeedStatus } from '../types';
 
+const MAX_RETRIES = 20;
+const BASE_DELAY = 1000;
+
 export function useWebSocket() {
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectTimeout = useRef<number>(0);
-  const backoff = useRef(1000);
+  const retries = useRef(0);
 
   const setAssets = useStore(s => s.setAssets);
   const addAlert = useStore(s => s.addAlert);
@@ -19,13 +22,13 @@ export function useWebSocket() {
   useEffect(() => {
     function connect() {
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${protocol}//${window.location.host}/ws`;
+      const wsUrl = `${protocol}//${window.location.hostname}:${window.location.port}/ws`;
       const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
 
       ws.onopen = () => {
         setWsConnected(true);
-        backoff.current = 1000;
+        retries.current = 0;
       };
 
       ws.onmessage = (event) => {
@@ -63,10 +66,11 @@ export function useWebSocket() {
 
       ws.onclose = () => {
         setWsConnected(false);
-        reconnectTimeout.current = window.setTimeout(() => {
-          backoff.current = Math.min(backoff.current * 2, 30000);
-          connect();
-        }, backoff.current);
+        if (retries.current < MAX_RETRIES) {
+          const delay = Math.min(BASE_DELAY * Math.pow(1.5, retries.current), 30000);
+          retries.current++;
+          reconnectTimeout.current = window.setTimeout(connect, delay);
+        }
       };
 
       ws.onerror = () => {
@@ -77,6 +81,7 @@ export function useWebSocket() {
     connect();
 
     return () => {
+      retries.current = MAX_RETRIES; // prevent reconnect on unmount
       if (wsRef.current) wsRef.current.close();
       if (reconnectTimeout.current) clearTimeout(reconnectTimeout.current);
     };

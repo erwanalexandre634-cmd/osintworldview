@@ -26,7 +26,10 @@ export class MarketsFeed extends BaseFeed {
 
     try {
       const url = `https://api.coingecko.com/api/v3/simple/price?ids=${COIN_IDS}&vs_currencies=usd&include_24hr_change=true`;
-      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(10000),
+        headers: { 'User-Agent': 'GtaminsOSINT/1.0 (market-feed)' },
+      });
 
       if (!res.ok) {
         if (res.status === 429) {

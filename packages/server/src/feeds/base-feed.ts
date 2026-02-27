@@ -1,4 +1,5 @@
 import { upsertFeedStatus } from '../db/queries.js';
+import { broadcast } from '../ws/broadcast.js';
 import type { FeedStatus } from '../types/index.js';
 
 export abstract class BaseFeed {
@@ -82,7 +83,7 @@ export abstract class BaseFeed {
 
   protected updateStatus(status: FeedStatus['status']): void {
     this.status = status;
-    const fs: FeedStatus = {
+    const feedStatus: FeedStatus = {
       feedId: this.feedId,
       name: this.name,
       status,
@@ -91,9 +92,10 @@ export abstract class BaseFeed {
       rateLimit: { remaining: 0, resetAt: 0 },
     };
     try {
-      upsertFeedStatus(fs);
+      upsertFeedStatus(feedStatus);
+      broadcast({ type: 'feed_status', payload: feedStatus, timestamp: Date.now() });
     } catch {
-      // DB might not be ready yet
+      // DB or WS might not be ready yet
     }
   }
 

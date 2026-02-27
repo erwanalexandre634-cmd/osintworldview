@@ -25,7 +25,10 @@ export class ShipFeed extends BaseFeed {
   private async fetchFromAPI(): Promise<void> {
     try {
       const res = await fetch(config.ais.apiUrl, {
-        headers: { 'Authorization': `Bearer ${config.ais.apiKey}` },
+        headers: {
+          'Authorization': `Bearer ${config.ais.apiKey}`,
+          'User-Agent': 'GtaminsOSINT/1.0 (ship-tracker)',
+        },
         signal: AbortSignal.timeout(10000),
       });
       if (!res.ok) throw new Error(`AIS API returned ${res.status}`);

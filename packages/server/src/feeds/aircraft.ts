@@ -33,6 +33,8 @@ export class AircraftFeed extends BaseFeed {
       const url = 'https://opensky-network.org/api/states/all';
       const headers: Record<string, string> = {};
 
+      headers['User-Agent'] = 'GtaminsOSINT/1.0 (aircraft-tracker)';
+
       if (config.opensky.hasLegacyAuth) {
         const creds = Buffer.from(`${config.opensky.username}:${config.opensky.password}`).toString('base64');
         headers['Authorization'] = `Basic ${creds}`;

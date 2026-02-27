@@ -1,4 +1,4 @@
-import Database from 'better-sqlite3';
+import Database, { type Database as DatabaseType } from 'better-sqlite3';
 import { config } from '../config.js';
 import fs from 'fs';
 import path from 'path';
@@ -8,7 +8,7 @@ if (!fs.existsSync(dbDir)) {
   fs.mkdirSync(dbDir, { recursive: true });
 }
 
-export const db = new Database(config.dbPath);
+export const db: DatabaseType = new Database(config.dbPath);
 
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');

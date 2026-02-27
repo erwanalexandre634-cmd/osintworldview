@@ -1,14 +1,15 @@
 import * as Cesium from 'cesium';
 
 export function initCesium(): void {
-  // Cesium Ion token if available
-  const token = (import.meta as any).env?.VITE_CESIUM_ION_TOKEN;
+  const token = import.meta.env.VITE_CESIUM_ION_TOKEN;
   if (token) {
     Cesium.Ion.defaultAccessToken = token;
   }
 }
 
-export const defaultViewerOptions = {
+export const hasIonToken = !!import.meta.env.VITE_CESIUM_ION_TOKEN;
+
+export const defaultViewerOptions: Record<string, unknown> = {
   animation: false,
   baseLayerPicker: false,
   fullscreenButton: false,
@@ -16,8 +17,7 @@ export const defaultViewerOptions = {
   homeButton: false,
   infoBox: false,
   sceneModePicker: false,
-  selectionIndicator: false,
+  selectionIndicator: true,
   timeline: false,
   navigationHelpButton: false,
-  creditContainer: undefined as unknown as string,
 };

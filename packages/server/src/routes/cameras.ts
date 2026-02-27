@@ -64,26 +64,28 @@ export async function camerasRoutes(app: FastifyInstance): Promise<void> {
     if (!camera) return reply.code(404).send({ error: 'Camera not found' });
 
     try {
-      // Fetch through feed instance if available, otherwise direct
-      if (cameraFeedInstance?.fetchImage) {
-        const buffer = await cameraFeedInstance.fetchImage(id);
-        if (buffer) {
-          reply.header('Content-Type', 'image/jpeg');
-          reply.header('Cache-Control', 'public, max-age=5');
-          return reply.send(buffer);
-        }
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+
+      const res = await fetch(camera.url, {
+        signal: controller.signal,
+        headers: { 'User-Agent': 'GtaminsOSINT/1.0 (public-camera-viewer)' },
+      });
+      clearTimeout(timeout);
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.startsWith('image/')) {
+        return reply.code(502).header('content-type', 'application/json')
+          .send({ error: 'Camera unavailable', status: res.status, contentType });
       }
 
-      // Direct fetch fallback
-      const res = await fetch(camera.url, { signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return reply.code(502).send({ error: 'Camera fetch failed' });
-
       const buffer = Buffer.from(await res.arrayBuffer());
-      reply.header('Content-Type', 'image/jpeg');
-      reply.header('Cache-Control', 'public, max-age=5');
-      return reply.send(buffer);
-    } catch {
-      return reply.code(502).send({ error: 'Camera unavailable' });
+      reply
+        .header('content-type', contentType)
+        .header('cache-control', 'public, max-age=5')
+        .send(buffer);
+    } catch (err: any) {
+      return reply.code(502).send({ error: 'Camera fetch failed', message: err.message });
     }
   });
 }

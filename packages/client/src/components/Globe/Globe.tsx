@@ -1,7 +1,8 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as Cesium from 'cesium';
 import { useStore } from '../../store';
-import { initCesium, defaultViewerOptions } from '../../utils/cesium-config';
+import { initCesium, defaultViewerOptions, hasIonToken } from '../../utils/cesium-config';
+import type { LayerVisibility } from '../../types';
 
 initCesium();
 
@@ -9,6 +10,7 @@ export function Globe() {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<Cesium.Viewer | null>(null);
   const entitiesRef = useRef<Map<string, Cesium.Entity>>(new Map());
+  const [initError, setInitError] = useState<string | null>(null);
 
   const assets = useStore(s => s.assets);
   const simAssets = useStore(s => s.simAssets);
@@ -22,49 +24,69 @@ export function Globe() {
   useEffect(() => {
     if (!containerRef.current || viewerRef.current) return;
 
-    const creditContainer = document.createElement('div');
-    creditContainer.style.display = 'none';
+    try {
+      const creditContainer = document.createElement('div');
+      creditContainer.style.display = 'none';
 
-    const viewer = new Cesium.Viewer(containerRef.current, {
-      ...defaultViewerOptions,
-      creditContainer,
-    });
+      const viewerOpts: Record<string, unknown> = {
+        ...defaultViewerOptions,
+        creditContainer,
+      };
 
-    // Dark theme settings
-    viewer.scene.backgroundColor = Cesium.Color.fromCssColorString('#0a0e17');
-    viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#0a0e17');
-    viewer.scene.globe.enableLighting = true;
-    viewer.scene.fog.enabled = true;
-    viewer.scene.globe.showGroundAtmosphere = true;
-
-    // Performance
-    viewer.scene.requestRenderMode = true;
-    viewer.scene.maximumRenderTimeChange = 0.1;
-
-    // Set initial camera view - looking at world
-    viewer.camera.setView({
-      destination: Cesium.Cartesian3.fromDegrees(0, 20, 20000000),
-    });
-
-    // Click handler
-    const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
-    handler.setInputAction((click: { position: Cesium.Cartesian2 }) => {
-      const picked = viewer.scene.pick(click.position);
-      if (Cesium.defined(picked) && picked.id?.id) {
-        setSelectedAssetId(picked.id.id);
-      } else {
-        setSelectedAssetId(null);
+      // If no Ion token, use OSM tiles and flat terrain
+      if (!hasIonToken) {
+        viewerOpts.imageryProvider = new Cesium.OpenStreetMapImageryProvider({
+          url: 'https://tile.openstreetmap.org/',
+        });
+        viewerOpts.terrain = undefined;
       }
-      viewer.scene.requestRender();
-    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
-    viewerRef.current = viewer;
+      const viewer = new Cesium.Viewer(containerRef.current, viewerOpts);
 
-    return () => {
-      handler.destroy();
-      viewer.destroy();
-      viewerRef.current = null;
-    };
+      // If no Ion token, set flat terrain explicitly
+      if (!hasIonToken) {
+        viewer.scene.terrainProvider = new Cesium.EllipsoidTerrainProvider();
+      }
+
+      // Dark theme settings
+      viewer.scene.backgroundColor = Cesium.Color.fromCssColorString('#0a0e17');
+      viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#0a0e17');
+      viewer.scene.globe.enableLighting = true;
+      viewer.scene.fog.enabled = true;
+      viewer.scene.globe.showGroundAtmosphere = true;
+
+      // Performance
+      viewer.scene.requestRenderMode = true;
+      viewer.scene.maximumRenderTimeChange = 0.1;
+
+      // Set initial camera view - looking at world
+      viewer.camera.setView({
+        destination: Cesium.Cartesian3.fromDegrees(0, 20, 20000000),
+      });
+
+      // Click handler
+      const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+      handler.setInputAction((click: { position: Cesium.Cartesian2 }) => {
+        const picked = viewer.scene.pick(click.position);
+        if (Cesium.defined(picked) && picked.id?.id) {
+          setSelectedAssetId(picked.id.id);
+        } else {
+          setSelectedAssetId(null);
+        }
+        viewer.scene.requestRender();
+      }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+
+      viewerRef.current = viewer;
+
+      return () => {
+        handler.destroy();
+        viewer.destroy();
+        viewerRef.current = null;
+      };
+    } catch (err) {
+      console.error('Globe initialization failed:', err);
+      setInitError(String(err));
+    }
   }, []);
 
   // Fly to target
@@ -117,6 +139,15 @@ export function Globe() {
     viewer.scene.requestRender();
   }, [assets, simAssets, layers, aois]);
 
+  if (initError) {
+    return (
+      <div className="flex flex-col items-center justify-center flex-1 h-full bg-[#0a0e17] text-red-400 gap-4">
+        <p className="text-sm">Globe initialization failed. Check console for details.</p>
+        <pre className="text-xs text-[#64748b] max-w-md truncate">{initError}</pre>
+      </div>
+    );
+  }
+
   return (
     <div className="relative flex-1 overflow-hidden">
       <div ref={containerRef} className="w-full h-full" />
@@ -125,8 +156,8 @@ export function Globe() {
   );
 }
 
-function shouldShow(type: string, layers: Record<string, boolean>): boolean {
-  const layerMap: Record<string, string> = {
+function shouldShow(type: string, layers: LayerVisibility): boolean {
+  const layerMap: Record<string, keyof LayerVisibility> = {
     satellite: 'satellites',
     aircraft: 'aircraft',
     ship: 'ships',

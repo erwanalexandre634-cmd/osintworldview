@@ -4,7 +4,7 @@ import rateLimit from '@fastify/rate-limit';
 import websocket from '@fastify/websocket';
 import { config } from './config.js';
 import { initDatabase } from './db/index.js';
-import { addClient } from './ws/broadcast.js';
+import { addClient, removeClient } from './ws/broadcast.js';
 import { startAllFeeds } from './feeds/feed-manager.js';
 import { setWeatherFeedRef } from './routes/weather.js';
 import { setCameraFeedRef } from './routes/cameras.js';
@@ -46,15 +46,8 @@ async function main() {
   app.register(async function (fastify) {
     fastify.get('/ws', { websocket: true }, (socket) => {
       addClient(socket);
-      socket.on('message', (msg: Buffer) => {
-        try {
-          const data = JSON.parse(msg.toString());
-          // Handle client subscription messages if needed
-          console.log('[WS] Client message:', data);
-        } catch {
-          // ignore invalid messages
-        }
-      });
+      socket.on('close', () => removeClient(socket));
+      socket.on('error', () => removeClient(socket));
     });
   });
 

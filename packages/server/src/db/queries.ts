@@ -53,7 +53,7 @@ export function getAssets(filters?: { type?: string; source?: string; bbox?: str
     params.push(filters.limit);
   }
 
-  return db.prepare(sql).all(...params).map(rowToAsset);
+  return (db.prepare(sql).all(...params) as Record<string, unknown>[]).map(rowToAsset);
 }
 
 export function getAssetById(id: string): Asset | undefined {

@@ -56,6 +56,7 @@ export class SatelliteFeed extends BaseFeed {
       try {
         const res = await fetch('https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle', {
           signal: AbortSignal.timeout(10000),
+          headers: { 'User-Agent': 'GtaminsOSINT/1.0 (satellite-tracker)' },
         });
         if (res.ok) {
           const text = await res.text();

@@ -53,6 +53,7 @@ export class CameraFeed extends BaseFeed {
       const res = await fetch(camera.url, {
         method: 'HEAD',
         signal: AbortSignal.timeout(5000),
+        headers: { 'User-Agent': 'GtaminsOSINT/1.0 (camera-health-check)' },
       });
 
       const newStatus = res.ok ? 'online' : 'offline';
@@ -91,8 +92,12 @@ export class CameraFeed extends BaseFeed {
     try {
       const res = await fetch(camera.url, {
         signal: AbortSignal.timeout(5000),
+        headers: { 'User-Agent': 'GtaminsOSINT/1.0 (camera-image-fetch)' },
       });
       if (!res.ok) return null;
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.startsWith('image/')) return null;
 
       const buffer = Buffer.from(await res.arrayBuffer());
       this.imageCache.set(cameraId, { data: buffer, expires: Date.now() + 5000 });
