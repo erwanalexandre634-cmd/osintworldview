@@ -6,11 +6,10 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev --workspace=packages/server\" \"npm run dev --workspace=packages/client\"",
+    "dev": "node scripts/dev.mjs",
     "build": "npm run build --workspace=packages/server && npm run build --workspace=packages/client"
   },
   "devDependencies": {
-    "concurrently": "^9.1.0",
     "typescript": "^5.7.0"
   }
 }

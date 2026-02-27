@@ -170,6 +170,13 @@ export function TopBar() {
         ))}
       </div>
 
+      {/* Demo Mode Badge */}
+      {Array.from(feedStatuses.values()).some(f => f.status === 'demo') && (
+        <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
+          DEMO
+        </span>
+      )}
+
       {/* WS Connection */}
       <div className="ml-2" title={wsConnected ? 'Connected' : 'Disconnected'}>
         {wsConnected ? (

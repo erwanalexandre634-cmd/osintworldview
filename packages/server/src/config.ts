@@ -4,11 +4,15 @@ import path from 'path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+const envPath = path.resolve(__dirname, '../../../.env');
+dotenv.config({ path: envPath });
+
+// Demo mode ON by default — only OFF when explicitly set to 'false'
+const demoMode = process.env.DEMO_MODE !== 'false';
 
 export const config = {
   port: parseInt(process.env.PORT || '3001', 10),
-  demoMode: process.env.DEMO_MODE === 'true',
+  demoMode,
 
   cesiumIonToken: process.env.CESIUM_ION_TOKEN || '',
 

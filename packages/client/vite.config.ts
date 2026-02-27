@@ -3,10 +3,18 @@ import react from '@vitejs/plugin-react';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 const require = createRequire(import.meta.url);
-const cesiumSource = path.join(path.dirname(require.resolve('cesium/package.json')), 'Build/Cesium');
+const cesiumPkg = require.resolve('cesium/package.json');
+const cesiumRoot = path.dirname(cesiumPkg);
+const cesiumSource = path.join(cesiumRoot, 'Build', 'Cesium');
+
+// Normalize to forward slashes for cross-platform glob compatibility
+const src = cesiumSource.replace(/\\/g, '/');
 const cesiumBaseUrl = 'cesiumStatic';
 
 export default defineConfig({
@@ -18,10 +26,10 @@ export default defineConfig({
     tailwindcss(),
     viteStaticCopy({
       targets: [
-        { src: `${cesiumSource}/Workers`, dest: cesiumBaseUrl },
-        { src: `${cesiumSource}/ThirdParty`, dest: cesiumBaseUrl },
-        { src: `${cesiumSource}/Assets`, dest: cesiumBaseUrl },
-        { src: `${cesiumSource}/Widgets`, dest: cesiumBaseUrl },
+        { src: `${src}/Workers/**/*`, dest: `${cesiumBaseUrl}/Workers` },
+        { src: `${src}/ThirdParty/**/*`, dest: `${cesiumBaseUrl}/ThirdParty` },
+        { src: `${src}/Assets/**/*`, dest: `${cesiumBaseUrl}/Assets` },
+        { src: `${src}/Widgets/**/*`, dest: `${cesiumBaseUrl}/Widgets` },
       ],
     }),
   ],
@@ -42,8 +50,5 @@ export default defineConfig({
         ws: true,
       },
     },
-  },
-  optimizeDeps: {
-    exclude: ['cesium'],
   },
 });
